@@ -19,10 +19,16 @@ class Tournament
     private ?string $name = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $starDate = null;
+    private ?\DateTimeImmutable $startDate = null;
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $endDate = null;
+
+    #[ORM\ManyToOne]
+    private ?User $organizer = null;
+
+    #[ORM\Column(length: 20)]
+    private string $status = 'pending'; // pending, approved, rejected
 
     /**
      * @var Collection<int, Team>
@@ -75,19 +81,17 @@ class Tournament
     public function setName(string $name): static
     {
         $this->name = $name;
-
         return $this;
     }
 
-    public function getStarDate(): ?\DateTimeImmutable
+    public function getStartDate(): ?\DateTimeImmutable
     {
-        return $this->starDate;
+        return $this->startDate;
     }
 
-    public function setStarDate(\DateTimeImmutable $starDate): static
+    public function setStartDate(\DateTimeImmutable $startDate): static
     {
-        $this->starDate = $starDate;
-
+        $this->startDate = $startDate;
         return $this;
     }
 
@@ -99,7 +103,28 @@ class Tournament
     public function setEndDate(?\DateTimeImmutable $endDate): static
     {
         $this->endDate = $endDate;
+        return $this;
+    }
 
+    public function getOrganizer(): ?User
+    {
+        return $this->organizer;
+    }
+
+    public function setOrganizer(?User $organizer): static
+    {
+        $this->organizer = $organizer;
+        return $this;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): static
+    {
+        $this->status = $status;
         return $this;
     }
 
@@ -116,14 +141,12 @@ class Tournament
         if (!$this->teams->contains($team)) {
             $this->teams->add($team);
         }
-
         return $this;
     }
 
     public function removeTeam(Team $team): static
     {
         $this->teams->removeElement($team);
-
         return $this;
     }
 
@@ -141,19 +164,14 @@ class Tournament
             $this->gameMatches->add($gameMatch);
             $gameMatch->setTournament($this);
         }
-
         return $this;
     }
 
     public function removeGameMatch(GameMatch $gameMatch): static
     {
-        if ($this->gameMatches->removeElement($gameMatch)) {
-            // set the owning side to null (unless already changed)
-            if ($gameMatch->getTournament() === $this) {
-                $gameMatch->setTournament(null);
-            }
+        if ($this->gameMatches->removeElement($gameMatch) && $gameMatch->getTournament() === $this) {
+            $gameMatch->setTournament(null);
         }
-
         return $this;
     }
 
@@ -165,7 +183,6 @@ class Tournament
     public function setGameEvent(?GameEvent $gameEvent): static
     {
         $this->gameEvent = $gameEvent;
-
         return $this;
     }
 
@@ -183,19 +200,14 @@ class Tournament
             $this->rounds->add($round);
             $round->setTournament($this);
         }
-
         return $this;
     }
 
     public function removeRound(Round $round): static
     {
-        if ($this->rounds->removeElement($round)) {
-            // set the owning side to null (unless already changed)
-            if ($round->getTournament() === $this) {
-                $round->setTournament(null);
-            }
+        if ($this->rounds->removeElement($round) && $round->getTournament() === $this) {
+            $round->setTournament(null);
         }
-
         return $this;
     }
 
@@ -206,13 +218,10 @@ class Tournament
 
     public function setBracket(Bracket $bracket): static
     {
-        // set the owning side of the relation if necessary
         if ($bracket->getTournament() !== $this) {
             $bracket->setTournament($this);
         }
-
         $this->bracket = $bracket;
-
         return $this;
     }
 
@@ -230,19 +239,14 @@ class Tournament
             $this->registrations->add($registration);
             $registration->setTournament($this);
         }
-
         return $this;
     }
 
     public function removeRegistration(Registration $registration): static
     {
-        if ($this->registrations->removeElement($registration)) {
-            // set the owning side to null (unless already changed)
-            if ($registration->getTournament() === $this) {
-                $registration->setTournament(null);
-            }
+        if ($this->registrations->removeElement($registration) && $registration->getTournament() === $this) {
+            $registration->setTournament(null);
         }
-
         return $this;
     }
 }

@@ -24,6 +24,11 @@ class GameMatch
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $score = null;
 
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Player $referee = null;
+
+
     #[ORM\ManyToOne(inversedBy: 'gameMatches')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Tournament $tournament = null;
@@ -88,6 +93,16 @@ class GameMatch
     {
         $this->score = $score;
 
+        return $this;
+    }
+    public function getReferee(): ?Player
+    {
+        return $this->referee;
+    }
+
+    public function setReferee(?Player $referee): static
+    {
+        $this->referee = $referee;
         return $this;
     }
 
@@ -159,11 +174,9 @@ class GameMatch
 
     public function removeScore(Score $score): static
     {
-        if ($this->scores->removeElement($score)) {
+        if ($this->scores->removeElement($score) && $score->getGameMatch() === $this) {
             // set the owning side to null (unless already changed)
-            if ($score->getGameMatch() === $this) {
-                $score->setGameMatch(null);
-            }
+            $score->setGameMatch(null);
         }
 
         return $this;

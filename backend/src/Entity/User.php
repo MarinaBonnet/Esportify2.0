@@ -56,6 +56,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     // 🔥 Méthode obligatoire pour Symfony 6/7
+    
     public function getUserIdentifier(): string
     {
         return $this->email;
