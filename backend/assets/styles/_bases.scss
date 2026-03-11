@@ -1,0 +1,19 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+body {
+    background: $color-darker;
+    color: $color-light;
+    font-family: $font-main;
+}
+
+h1,
+h2,
+h3 {
+    @include title(2rem);
+}
+
+p {
+    font-size: 1rem;
+    opacity: 0.9;
+}

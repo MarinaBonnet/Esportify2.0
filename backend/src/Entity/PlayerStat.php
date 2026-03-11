@@ -50,6 +50,9 @@ class PlayerStat
     public function setPlayer(Player $player): static
     {
         $this->player = $player;
+        if ($player->getStats() !== $this) {
+            $player->setStats($this);
+        }
         return $this;
     }
 
@@ -125,4 +128,11 @@ class PlayerStat
         $this->ratio = $ratio;
         return $this;
     }
+    public function updateRatio(): void
+    {
+        $this->ratio = $this->deaths > 0
+            ? $this->kills / $this->deaths
+            : $this->kills;
+    }
+
 }

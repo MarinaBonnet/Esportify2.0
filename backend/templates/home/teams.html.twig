@@ -1,0 +1,45 @@
+<div class="teams-container" id="teams">
+
+    <div class="teams-intro">
+        <h2 class="teams-title">À propos de nous...</h2>
+        <p>
+            Esportify, c’est avant tout une bande de passionnés de jeux vidéo
+            qui ont voulu créer une communauté à leur image. Fondée le 17 mars 2021,
+            notre startup dédiée à l’Esport s’est rapidement imposée grâce à
+            l’organisation d’événements compétitifs. Aujourd’hui, nous sommes
+            l’une des meilleures plateformes… et c’est grâce à vous !
+        </p>
+    </div>
+
+    <div class="teams-cards">
+        {% for member in teams %}
+        <div class="teams-card">
+            <img class="teams-photo" src="{{ asset(member.photo) }}" alt="Photo de {{ member.name }}">
+            <div class="teams-info">
+                <h3>{{ member.name }}</h3>
+                <p>{{ member.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+<div data-controller="carousel" class="carousel-container">
+
+    <button data-carousel-target="prev" data-action="click->carousel#prev" class="navigation-item" data-slider="prev">
+        <i class="fa-solid fa-backward"></i>
+    </button>
+
+    <div class="carousel-track" data-carousel-target="track">
+        {% for photo in gallery %}
+        <article class="item-photo">
+            <img src="{{ asset(photo) }}" alt="Photo tournoi Esport" class="photo">
+        </article>
+        {% endfor %}
+    </div>
+
+    <button data-carousel-target="next" data-action="click->carousel#next" class="navigation-item" data-slider="next">
+        <i class="fa-solid fa-forward"></i>
+    </button>
+
+</div>

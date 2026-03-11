@@ -1,0 +1,129 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ------------------------------
+   SECTION PARTENAIRES / SOCIAL / NEWSLETTER
+   Mobile-first
+--------------------------------*/
+
+.partners-container {
+    background: $gradient-night;
+    padding: 1.5rem 1rem;
+    margin: 1.5rem auto;
+    color: $color-light;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-soft;
+}
+
+/* PARTENAIRES */
+.partners-block {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    .partners-image {
+        width: 100%;
+        max-width: 420px;
+        border-radius: $radius-md;
+        box-shadow: $shadow-soft;
+    }
+
+    .partners-text {
+        display: block;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        font-family: $font-main;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: $color-secondary;
+    }
+}
+
+/* SOCIAL */
+.social-block {
+    margin: 1.5rem auto;
+    padding: 1rem;
+    background: $color-dark;
+    display: grid;
+    grid-auto-flow: column;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid $color-primary;
+    border-radius: $radius-md;
+    box-shadow: $shadow-soft;
+
+    i {
+        font-size: 1.8rem;
+        color: $color-light;
+        transition:
+            transform $transition-normal,
+            color $transition-normal;
+
+        &:hover {
+            transform: scale(1.2);
+            color: $color-secondary;
+        }
+    }
+}
+
+/* NEWSLETTER */
+.newsletter-block {
+    text-align: center;
+    background: $color-light;
+    padding: 1.5rem;
+    border-radius: $radius-lg;
+    max-width: 450px;
+    margin: 2rem auto;
+    color: $color-dark;
+    box-shadow: $shadow-soft;
+
+    p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        color: $color-dark;
+    }
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    .newsletter-input {
+        border: 1px solid $color-primary;
+        border-radius: $radius-md;
+        height: 42px;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+
+    .newsletter-button {
+        @include btn-esport($gradient-button, $color-light);
+        width: 100%;
+    }
+}
+
+/* ------------------------------
+   DESKTOP (md)
+--------------------------------*/
+
+@include md {
+    .partners-container {
+        padding: 2.5rem 2rem;
+    }
+
+    .social-block {
+        gap: 2rem;
+
+        i {
+            font-size: 2rem;
+        }
+    }
+
+    .newsletter-block {
+        padding: 2rem;
+    }
+    .partners-block .partners-image {
+        margin: 0 auto;
+    }
+}

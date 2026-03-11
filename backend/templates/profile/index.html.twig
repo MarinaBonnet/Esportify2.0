@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil{% endblock %}
+
+{% block body %}
+<h1>Mon profil</h1>
+
+<p>Email : {{ app.user.email }}</p>
+<p>Compte vérifié ✔</p>
+{% endblock %}

@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Form\RegistrationFormType;
 use App\Repository\UserRepository;
 use App\Security\EmailVerifier;
+use App\Service\AuditLogger;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,7 +30,8 @@ class RegistrationController extends AbstractController
         Request $request,
         UserPasswordHasherInterface $userPasswordHasher,
         Security $security,
-        EntityManagerInterface $entityManager
+        EntityManagerInterface $entityManager,
+        AuditLogger $auditLogger
     ): Response {
         $user = new User();
         $form = $this->createForm(RegistrationFormType::class, $user);
@@ -37,20 +39,23 @@ class RegistrationController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
 
-            // Mot de passe
             $plainPassword = $form->get('plainPassword')->getData();
             $user->setPassword(
                 $userPasswordHasher->hashPassword($user, $plainPassword)
             );
 
-            // Mise à jour minimale
             $user->setUpdatedAt(new \DateTime());
 
-            // Sauvegarde
             $entityManager->persist($user);
             $entityManager->flush();
 
-            // Email de confirmation
+            // 🔥 AUDIT LOG
+            $auditLogger->log(
+                $user,
+                'user_registered',
+                ['email' => $user->getEmail()]
+            );
+
             $this->emailVerifier->sendEmailConfirmation(
                 'app_verify_email',
                 $user,
@@ -61,11 +66,9 @@ class RegistrationController extends AbstractController
                     ->htmlTemplate('registration/confirmation_email.html.twig')
             );
 
-            // Message minimal
             $this->addFlash('success', 'Inscription réussie ! Vérifie tes emails.');
 
-            // Redirection MINIMALE vers une route qui existe
-            return $this->redirectToRoute('app_register');
+            return $this->redirectToRoute('app_login');
         }
 
         return $this->render('registration/register.html.twig', [
@@ -77,33 +80,84 @@ class RegistrationController extends AbstractController
     public function verifyUserEmail(
         Request $request,
         TranslatorInterface $translator,
-        UserRepository $userRepository
+        UserRepository $userRepository,
+        AuditLogger $auditLogger
     ): Response {
+        $redirectRoute = 'app_login';
+
         $id = $request->query->get('id');
 
-        if (!$id) {
-            return $this->redirectToRoute('app_register');
+        if ($id) {
+            $user = $userRepository->find($id);
+
+            if ($user) {
+                try {
+                    $this->emailVerifier->handleEmailConfirmation($request, $user);
+
+                    // 🔥 AUDIT LOG
+                    $auditLogger->log(
+                        $user,
+                        'email_verified',
+                        [
+                            'userId' => $user->getId(),
+                            'email' => $user->getEmail()
+                        ]
+                    );
+
+                    $this->addFlash('success', 'Email vérifié avec succès !');
+                } catch (VerifyEmailExceptionInterface $exception) {
+                    $this->addFlash(
+                        'verify_email_error',
+                        $translator->trans($exception->getReason(), [], 'VerifyEmailBundle')
+                    );
+                }
+            } else {
+                $this->addFlash('verify_email_error', 'Utilisateur introuvable.');
+            }
+        } else {
+            $this->addFlash('verify_email_error', 'Lien invalide.');
         }
 
-        $user = $userRepository->find($id);
+        return $this->redirectToRoute($redirectRoute);
+    }
+
+    #[Route('/verify/resend', name: 'app_verify_resend')]
+    public function resendVerificationEmail(Security $security, AuditLogger $auditLogger): Response
+    {
+        /** @var User $user */
+        $user = $security->getUser();
 
         if (!$user) {
-            return $this->redirectToRoute('app_register');
+            return $this->redirectToRoute('app_login');
         }
 
-        try {
-            $this->emailVerifier->handleEmailConfirmation($request, $user);
-        } catch (VerifyEmailExceptionInterface $exception) {
-            $this->addFlash(
-                'verify_email_error',
-                $translator->trans($exception->getReason(), [], 'VerifyEmailBundle')
-            );
-
-            return $this->redirectToRoute('app_register');
+        if ($user->isVerified()) {
+            $this->addFlash('info', 'Votre email est déjà vérifié.');
+            return $this->redirectToRoute('app_login');
         }
 
-        $this->addFlash('success', 'Email vérifié avec succès !');
+        $this->emailVerifier->sendEmailConfirmation(
+            'app_verify_email',
+            $user,
+            (new TemplatedEmail())
+                ->from(new Address('marinabpro302@gmail.com', 'Esportify'))
+                ->to($user->getEmail())
+                ->subject('Renvoyer la vérification de votre email')
+                ->htmlTemplate('registration/confirmation_email.html.twig')
+        );
 
-        return $this->redirectToRoute('app_register');
+        // 🔥 AUDIT LOG
+        $auditLogger->log(
+            $user,
+            'verification_email_resent',
+            [
+                'userId' => $user->getId(),
+                'email' => $user->getEmail()
+            ]
+        );
+
+        $this->addFlash('success', 'Un nouvel email de vérification a été envoyé.');
+
+        return $this->redirectToRoute('app_login');
     }
 }

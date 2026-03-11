@@ -1,0 +1,18 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.btn-primary {
+    @include btn-esport($color-primary);
+}
+
+.btn-secondary {
+    @include btn-esport($color-secondary);
+}
+
+.btn-success {
+    @include btn-esport($color-success, $color-dark);
+}
+
+.btn-error {
+    @include btn-esport($color-error);
+}

@@ -25,7 +25,8 @@ security:
                 enable_csrf: true
             logout:
                 path: app_logout
+                target: app_login
 
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/profile, roles: ROLE_USER }

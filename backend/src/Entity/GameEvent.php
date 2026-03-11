@@ -126,13 +126,14 @@ class GameEvent
 
     public function removeTournament(Tournament $tournament): static
     {
-        if ($this->tournaments->removeElement($tournament)) {
-            // set the owning side to null (unless already changed)
-            if ($tournament->getGameEvent() === $this) {
-                $tournament->setGameEvent(null);
-            }
+        if (
+            $this->tournaments->removeElement($tournament)
+            && $tournament->getGameEvent() === $this
+        ) {
+            $tournament->setGameEvent(null);
         }
 
         return $this;
     }
+
 }

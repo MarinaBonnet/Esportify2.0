@@ -1,0 +1,105 @@
+/*stylisation d'une intro ppour la plateforme*/
+
+.intro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000; /* fond noir pour effet dramatique */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+.logo-wrapper {
+    position: relative;
+    display: inline-block;
+    animation: energyField 2s ease-out forwards;
+}
+.logo-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    border-radius: 50%;
+    background: pulseField 2s infinite ease-in-out;
+    z-index: -1;
+}
+@keyframes pulseField {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+@keyframes energyField {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.logo-img {
+    width: 200px;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+}
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+canvas.explosion {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    opacity: 0;
+    z-index: 10000;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.site-content {
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 1;
+}
+
+.site-content.visible {
+    opacity: 1;
+}

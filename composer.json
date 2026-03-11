@@ -1,5 +1,9 @@
 {
     "require-dev": {
         "fakerphp/faker": "^1.24"
+    },
+    "require": {
+        "symfonycasts/sass-bundle": "^0.9.0",
+        "symfony/stimulus-bundle": "^2.32"
     }
 }

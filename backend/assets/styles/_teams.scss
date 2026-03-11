@@ -1,0 +1,180 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.teams-container {
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.teams-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: $color-secondary;
+}
+
+.teams-cards {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.teams-card {
+    background: $gradient-night;
+    border-radius: $radius-md;
+    padding: 1rem;
+    box-shadow: $shadow-soft;
+}
+
+.teams-photo {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: $radius-md;
+    margin-bottom: 1rem;
+}
+
+.teams-info h3 {
+    color: $color-primary;
+    margin-bottom: 0.5rem;
+}
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: auto;
+    padding: 1rem 0 5rem; // espace pour les flèches en bas
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    gap: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.item-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 100%;
+    scroll-snap-align: center;
+    padding: 1rem;
+    animation: fadeSlide 0.6s ease;
+}
+
+.photo {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: $radius-md;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.item-photo:hover .photo {
+    transform: perspective(600px) rotateY(8deg) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Flèches */
+.navigation-item {
+    background: $color-dark;
+    color: $color-primary;
+    border: none;
+    cursor: pointer;
+    font-size: 1.6rem;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+    position: absolute;
+    bottom: 10px; // flèches en bas en mobile + desktop
+    z-index: 10;
+}
+
+/* Néon K‑2000 */
+.navigation-item:hover {
+    background: $gradient-primary;
+    transform: scale(1.2);
+    box-shadow: 0 0 15px rgba($color-primary, 0.6);
+}
+
+.neon-pulse {
+    animation: neonPulse 0.4s ease-out;
+}
+
+@keyframes neonPulse {
+    0% {
+        box-shadow: 0 0 4px rgba($color-primary, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 18px rgba($color-secondary, 1);
+    }
+    100% {
+        box-shadow: 0 0 4px rgba($color-primary, 0.4);
+    }
+}
+
+/* Position flèches mobile */
+.navigation-item[data-slider="prev"] {
+    left: 20px;
+}
+
+.navigation-item[data-slider="next"] {
+    right: 20px;
+}
+
+/* Desktop */
+@include md {
+    .teams-cards {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1100px;
+        margin: 2rem auto;
+    }
+
+    .teams-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    .carousel-track {
+        --items: 4;
+        --gap: 1rem;
+        gap: var(--gap);
+        padding: calc(var(--gap) * 0.5);
+        margin: calc(var(--gap) * -0.5);
+        scroll-padding-inline: calc(var(--gap) * 0.5);
+    }
+
+    .item-photo {
+        min-width: calc(
+            (100% - (var(--items) - 1) * var(--gap)) / var(--items)
+        );
+    }
+
+    /* Flèches en bas aussi en desktop */
+    .navigation-item[data-carousel-target="prev"] {
+        left: 30px;
+    }
+
+    .navigation-item[data-carousel-target="next"] {
+        right: 30px;
+    }
+}

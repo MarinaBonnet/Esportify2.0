@@ -1,0 +1,47 @@
+<div class="partners-container">
+
+    <!-- PARTENAIRES -->
+    <div class="partners-block">
+        <img src="{{asset('img/partners.jpg') }}" alt="Logos des partenaires Esportify" class="partners-image">
+
+        <span class="partners-text">
+            Ils nous font confiance ! <br>
+            Pourquoi pas toi ?
+        </span>
+    </div>
+
+    <!-- RÉSEAUX SOCIAUX -->
+    <div class="social-block">
+        <i class="fa-brands fa-discord"></i>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-tiktok"></i>
+        <i class="fa-brands fa-playstation"></i>
+        <i class="fa-brands fa-xbox"></i>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter-block">
+        <p>
+            Rejoins la newsletter pour rester à l’affût de tous les événements à venir !
+        </p>
+
+        <form class="newsletter-form" action="{{ path('newsletter_subscribe_html') }}" method="POST">
+            <input class="newsletter-input" type="email" name="email" placeholder="Rentre ton E-mail" required>
+
+            <button class="newsletter-button" type="submit">
+                Abonne-toi !
+            </button>
+        </form>
+
+        {# Messages flash (succès, erreur, confirmation) #}
+        {% for label, messages in app.flashes %}
+        {% for message in messages %}
+        <div class="newsletter-flash newsletter-flash-{{ label }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endfor %}
+    </div>
+
+</div>

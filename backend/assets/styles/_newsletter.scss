@@ -1,0 +1,32 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.newsletter-page {
+    max-width: 480px;
+    margin: 3rem auto;
+    padding: 2rem 1.5rem;
+    background: $gradient-night;
+    border-radius: $radius-lg;
+    text-align: center;
+    color: $color-light;
+    box-shadow: $shadow-soft;
+}
+
+.newsletter-title {
+    @include title(1.8rem);
+    margin-bottom: 1rem;
+    color: $color-secondary;
+}
+
+.newsletter-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.newsletter-button {
+    @include btn-esport($gradient-button, $color-light);
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+}

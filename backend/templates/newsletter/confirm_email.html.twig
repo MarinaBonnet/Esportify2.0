@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation requise{% endblock %}
+
+{% block body %}
+<div class="newsletter-page">
+
+    <h1 class="newsletter-title">Confirme ton inscription</h1>
+
+    <p class="newsletter-text">
+        Merci de t’être inscrit(e) à la newsletter Esportify !
+        Clique sur le bouton ci‑dessous pour confirmer ton adresse email.
+    </p>
+
+    <a href="{{ url('newsletter_confirm', { token: token }) }}" class="newsletter-button">
+        Confirmer mon email
+    </a>
+
+</div>
+
+<p style="margin-top: 20px; font-size: 14px; color: #888;">
+    Si tu ne veux plus recevoir nos emails,
+    <a href="{{ url('newsletter_unsubscribe', { email: email }) }}" style="color:#ff4d4d;">
+        clique ici pour te désinscrire
+    </a>.
+</p>
+
+{% endblock %}

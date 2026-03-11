@@ -1,0 +1,32 @@
+<nav class="navbar" data-controller="burger" aria-label="Navigation principale">
+    <div class="navbar__logo">
+        <a href="{{ path('app_home') }}">
+            <img src="{{ asset('img/logoManette.png') }}" alt="logo esportify">
+        </a>
+    </div>
+
+    {# Burger visible en mobile #}
+    <button class="navbar__burger" data-burger-target="button" data-action="click->burger#toggle"
+        aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    {# Menu mobile (caché par défaut) #}
+    <div class="navbar__menu" data-burger-target="menu">
+        <button class="navbar__close" data-action="click->burger#toggle">×</button>
+        <a href="#">Accueil</a>
+        <a href="#">Plateforme</a>
+        <a href="{{ path('contact')}}">Contact</a>
+        <a href="#">Inscription</a>
+    </div>
+
+    {# Menu desktop (visible seulement en grand écran) #}
+    <nav class="navbar__links" aria-label="Navigation desktop">
+        <a href="#">Accueil</a>
+        <a href="#">Plateforme</a>
+        <a href="{{ path('contact')}}">Contact</a>
+        <a href="#">Inscription</a>
+    </nav>
+</nav>

@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Désinscription réussie{% endblock %}
+
+{% block body %}
+<div class="newsletter-page">
+
+    <h1 class="newsletter-title">Tu es désinscrit(e)</h1>
+
+    <p class="newsletter-text">
+        Tu ne recevras plus nos emails.
+        Tu peux te réabonner à tout moment depuis la page d’accueil.
+    </p>
+
+    <a href="{{ path('app_home') }}" class="newsletter-button">
+        Retour à l’accueil
+    </a>
+
+</div>
+{% endblock %}

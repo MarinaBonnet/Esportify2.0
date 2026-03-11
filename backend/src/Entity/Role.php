@@ -4,10 +4,19 @@ namespace App\Entity;
 
 use App\Repository\RoleRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use App\Entity\User;
+
 
 #[ORM\Entity(repositoryClass: RoleRepository::class)]
 class Role
 {
+    public function __construct()
+    {
+    $this->users = new ArrayCollection();
+    }
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -15,6 +24,10 @@ class Role
 
     #[ORM\Column(length: 50)]
     private ?string $name = null;
+
+    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'roles')]
+    private Collection $users;
+
 
     public function getId(): ?int
     {
@@ -32,4 +45,32 @@ class Role
 
         return $this;
     }
+
+    /**
+ * @return Collection<int, User>
+ */
+    public function getUsers(): Collection
+    {
+        return $this->users;
+    }
+
+    public function addUser(User $user): static
+    {
+        if (!$this->users->contains($user)) {
+            $this->users->add($user);
+            $user->addRole($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUser(User $user): static
+    {
+        if ($this->users->removeElement($user)) {
+            $user->removeRole($this);
+        }
+
+        return $this;
+    }
+
 }

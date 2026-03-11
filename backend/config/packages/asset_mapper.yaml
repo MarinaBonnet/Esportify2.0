@@ -1,8 +1,10 @@
+# config/packages/asset_mapper.yaml
 framework:
     asset_mapper:
-        # The paths to make available to the asset mapper.
         paths:
             - assets/
+        excluded_patterns:
+            - "**/assets/styles/**/_*.scss"
         missing_import_mode: strict
 
 when@prod:

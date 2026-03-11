@@ -60,6 +60,11 @@ class Tournament
     #[ORM\OneToMany(targetEntity: Registration::class, mappedBy: 'tournament')]
     private Collection $registrations;
 
+    #[ORM\OneToOne(targetEntity: Media::class, cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(name: 'banner_id', referencedColumnName: 'id', nullable: true)]
+    private ?Media $banner = null;
+
+
     public function __construct()
     {
         $this->teams = new ArrayCollection();
@@ -248,5 +253,20 @@ class Tournament
             $registration->setTournament(null);
         }
         return $this;
+    }
+    public function getBanner(): ?Media
+    {
+        return $this->banner;
+    }
+
+    public function setBanner(?Media $banner): static
+    {
+        $this->banner = $banner;
+        return $this;
+    }
+
+    public function removeBanner() :void
+    {
+        $this->banner = null;
     }
 }

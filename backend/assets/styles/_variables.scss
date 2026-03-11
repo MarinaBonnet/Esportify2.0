@@ -1,0 +1,50 @@
+// 🎨 Palette Esportify
+
+// Couleurs principales
+$color-primary: #b5179eeb; // Rose Esportify (accent)
+$color-secondary: #22d3ee; // Cyan Esportify (énergie)
+$color-dark: #4f0a45; // Violet profond (fond sombre)
+$color-darker: #0f172a; // Bleu nuit (background global)
+$color-light: #e2e8f0; // Gris clair (texte, UI)
+
+// Validation / Alertes
+$color-success: #00ffc3; // Vert néon (succès)
+$color-error: #ff3c00; // Rouge vif (erreur)
+
+// Typographie
+$font-main: "Racing Sans One", sans-serif;
+
+// Rayons / arrondis
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+// Ombres
+$shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.25);
+$shadow-strong: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+// Transitions
+$transition-fast: 0.15s ease;
+$transition-normal: 0.3s ease;
+
+// 🎨 Gradients Esportify
+
+// Gradient principal (rose → cyan)
+$gradient-primary: linear-gradient(135deg, $color-primary, $color-secondary);
+
+// Gradient sombre (violet profond → rose)
+$gradient-dark: linear-gradient(135deg, $color-dark, $color-primary);
+
+// Gradient cyber (cyan → rose → cyan)
+$gradient-cyber: linear-gradient(
+    90deg,
+    $color-secondary,
+    $color-primary,
+    $color-secondary
+);
+
+// Gradient nuit (bleu nuit → violet profond)
+$gradient-night: linear-gradient(180deg, $color-darker, $color-dark);
+
+// Gradient boutons (rose → violet profond)
+$gradient-button: linear-gradient(135deg, $color-primary, $color-dark);

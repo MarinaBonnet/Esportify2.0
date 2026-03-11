@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+{% include 'partials/intro.html.twig' %}
+{% include 'partials/header.html.twig' %}
+{% include 'home/section1.html.twig' %}
+{% include 'home/section2.html.twig' %}
+{% include 'home/statsMatchs.html.twig' %}
+{% include 'partials/carousel.html.twig' with { events: events } %}
+{% include 'home/partners.html.twig' %}
+{% include 'home/teams.html.twig' %}
+
+
+
+
+
+{% endblock %}

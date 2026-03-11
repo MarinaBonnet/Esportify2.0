@@ -1,0 +1,17 @@
+<div class="intro" data-controller="intro">
+
+    <div class="logo-wrapper">
+        <img src="{{ asset('img/logoManette.png') }}" alt="Esportify logo" class="logo-img" data-intro-target="logo">
+    </div>
+
+    <canvas class="explosion hidden" data-intro-target="explosion"></canvas>
+
+    <div class="flash hidden" data-intro-target="flash"></div>
+
+    <audio class="sound" data-intro-target="sound" src="{{ asset('sounds/intro_sound.mp3') }}">
+    </audio>
+
+    <div class="site-content" data-intro-target="site">
+        {# Le contenu du site ici #}
+    </div>
+</div>

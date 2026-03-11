@@ -1,0 +1,157 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* -----------------------------------
+   SECTION HOME
+----------------------------------- */
+
+.home-section {
+    position: relative;
+    padding-top: 4rem;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #b197fc, #aa1895, #b197fc);
+        box-shadow: 0 0 12px #aa1895;
+        border-radius: 4px;
+        animation: k2000-scan 2.5s infinite linear;
+    }
+
+    /* Animation K-2000 */
+    @keyframes k2000-scan {
+        0% {
+            opacity: 0.3;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0.3;
+        }
+    }
+    .container-small {
+        text-align: center;
+        color: $color-light;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+/* -----------------------------------
+   BLOCK CONTENT
+----------------------------------- */
+
+.block-content {
+    margin: 10px;
+    padding: 15px;
+
+    p {
+        padding: 10px;
+    }
+}
+
+/* -----------------------------------
+   TITRE
+----------------------------------- */
+
+.title {
+    color: $color-primary;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 1rem 0 0 0;
+}
+
+/* -----------------------------------
+   MORE LINK
+----------------------------------- */
+
+.more {
+    color: $color-primary;
+
+    a {
+        font-weight: bold;
+        text-decoration: none;
+        color: #aa1895;
+        transition:
+            color 0.3s ease,
+            text-decoration 0.3s ease;
+
+        &:hover {
+            text-decoration: underline;
+            color: #8a147a;
+        }
+
+        &::after {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 8px;
+            margin-left: 0.6em;
+            background: url("/plateforme/assets/img/icones/arrow-right2.svg")
+                no-repeat center center;
+            transition: transform 0.3s;
+        }
+
+        &:hover::after {
+            transform: translateX(3px);
+        }
+    }
+}
+
+/* -----------------------------------
+   BUTTON
+----------------------------------- */
+
+.btn-home {
+    @include btn-esport($color-primary, $color-light);
+    margin: 10px;
+}
+
+/* -----------------------------------
+   IMAGES
+----------------------------------- */
+
+.block-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* -----------------------------------
+   DESKTOP LAYOUT
+----------------------------------- */
+
+@include md {
+    /* Section standard : texte gauche / image droite */
+    .home-section .container-small {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    /* Section .alt : image gauche / texte droite */
+    .home-section.alt .container-small {
+        flex-direction: row-reverse;
+    }
+
+    .block-content,
+    .block-img {
+        flex: 1;
+    }
+
+    .block-content {
+        text-align: center;
+    }
+}

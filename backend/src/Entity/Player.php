@@ -27,6 +27,12 @@ class Player
     #[ORM\JoinColumn(nullable: true)]
     private ?Team $team = null;
 
+    #[ORM\OneToOne(targetEntity: Media::class, cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(name: 'avatar_id', referencedColumnName: 'id', nullable: true)]
+    private ?Media $avatar = null;
+
+
+
     public function getId(): ?int
     {
         return $this->id;
@@ -44,13 +50,16 @@ class Player
         return $this;
     }
 
-    public function getStats(): ?string
+    public function getStats(): ?PlayerStat
     {
         return $this->stats;
     }
 
-    public function setStats(?string $stats): static
+    public function setStats(?PlayerStat $stats): static
     {
+        if($stats && $stats->getPlayer() !== $this) {
+            $stats->setPlayer($this);
+        }
         $this->stats = $stats;
 
         return $this;
@@ -79,4 +88,21 @@ class Player
 
         return $this;
     }
+    
+    public function getAvatar(): ?Media
+    {
+        return $this->avatar;
+    }
+
+    public function setAvatar(?Media $avatar): static
+    {
+        $this->avatar = $avatar;
+        return $this;
+    }
+
+    public function removeAvatar(): void
+    {
+        $this->avatar = null;
+    }
+
 }

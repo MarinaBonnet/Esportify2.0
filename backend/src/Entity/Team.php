@@ -18,9 +18,6 @@ class Team
     #[ORM\Column(length: 50)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $logo = null;
-
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
@@ -54,12 +51,18 @@ class Team
     #[ORM\OneToMany(targetEntity: Score::class, mappedBy: 'team')]
     private Collection $scores;
 
+    #[ORM\OneToOne(targetEntity: Media::class, cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(name: 'logo_id', referencedColumnName: 'id', nullable: true)]
+    private ?Media $logo = null;
+
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
         $this->tournaments = new ArrayCollection();
         $this->registrations = new ArrayCollection();
         $this->scores = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -75,18 +78,6 @@ class Team
     public function setName(string $name): static
     {
         $this->name = $name;
-
-        return $this;
-    }
-
-    public function getLogo(): ?string
-    {
-        return $this->logo;
-    }
-
-    public function setLogo(?string $logo): static
-    {
-        $this->logo = $logo;
 
         return $this;
     }
@@ -144,11 +135,9 @@ class Team
 
     public function removePlayer(Player $player): static
     {
-        if ($this->players->removeElement($player)) {
+        if ($this->players->removeElement($player) && $player->getTeam() === $this) {
             // set the owning side to null (unless already changed)
-            if ($player->getTeam() === $this) {
-                $player->setTeam(null);
-            }
+            $player->setTeam(null);
         }
 
         return $this;
@@ -201,11 +190,9 @@ class Team
 
     public function removeRegistration(Registration $registration): static
     {
-        if ($this->registrations->removeElement($registration)) {
+        if ($this->registrations->removeElement($registration) && $registration->getTeam() === $this) {
             // set the owning side to null (unless already changed)
-            if ($registration->getTeam() === $this) {
-                $registration->setTeam(null);
-            }
+            $registration->setTeam(null);
         }
 
         return $this;
@@ -231,13 +218,28 @@ class Team
 
     public function removeScore(Score $score): static
     {
-        if ($this->scores->removeElement($score)) {
+        if ($this->scores->removeElement($score) && $score->getTeam() === $this) {
             // set the owning side to null (unless already changed)
-            if ($score->getTeam() === $this) {
-                $score->setTeam(null);
-            }
+            $score->setTeam(null);
         }
 
         return $this;
     }
+    public function getLogo(): ?Media
+    {
+        return $this->logo;
+    }
+
+    public function setLogo(?Media $logo): static
+    {
+        $this->logo = $logo;
+        return $this;
+    }
+
+    public function removeLogo(): void
+    {
+        $this->logo = null;
+    }
+
+
 }
