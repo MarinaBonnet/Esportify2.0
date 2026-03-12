@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\PlayerRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: PlayerRepository::class)]
@@ -31,7 +33,16 @@ class Player
     #[ORM\JoinColumn(name: 'avatar_id', referencedColumnName: 'id', nullable: true)]
     private ?Media $avatar = null;
 
+    // ⭐ Relation inverse : un joueur peut avoir plusieurs scores
+    #[ORM\OneToMany(mappedBy: 'player', targetEntity: Score::class)]
+    private Collection $scores;
 
+    public function __construct()
+    {
+        $this->scores = new ArrayCollection();
+    }
+
+    // ⭐ GETTERS / SETTERS
 
     public function getId(): ?int
     {
@@ -46,7 +57,6 @@ class Player
     public function setPseudo(string $pseudo): static
     {
         $this->pseudo = $pseudo;
-
         return $this;
     }
 
@@ -57,11 +67,7 @@ class Player
 
     public function setStats(?PlayerStat $stats): static
     {
-        if($stats && $stats->getPlayer() !== $this) {
-            $stats->setPlayer($this);
-        }
         $this->stats = $stats;
-
         return $this;
     }
 
@@ -70,10 +76,9 @@ class Player
         return $this->user;
     }
 
-    public function setUser(User $user): static
+    public function setUser(?User $user): static
     {
         $this->user = $user;
-
         return $this;
     }
 
@@ -85,10 +90,9 @@ class Player
     public function setTeam(?Team $team): static
     {
         $this->team = $team;
-
         return $this;
     }
-    
+
     public function getAvatar(): ?Media
     {
         return $this->avatar;
@@ -100,9 +104,32 @@ class Player
         return $this;
     }
 
-    public function removeAvatar(): void
+    /**
+     * @return Collection<int, Score>
+     */
+    public function getScores(): Collection
     {
-        $this->avatar = null;
+        return $this->scores;
     }
 
+    public function addScore(Score $score): static
+    {
+        if (!$this->scores->contains($score)) {
+            $this->scores->add($score);
+            $score->setPlayer($this);
+        }
+
+        return $this;
+    }
+
+    public function removeScore(Score $score): static
+    {
+        if ($this->scores->removeElement($score)) {
+            if ($score->getPlayer() === $this) {
+                $score->setPlayer(null);
+            }
+        }
+
+        return $this;
+    }
 }

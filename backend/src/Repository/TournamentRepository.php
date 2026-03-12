@@ -6,9 +6,6 @@ use App\Entity\Tournament;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Tournament>
- */
 class TournamentRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,28 +13,43 @@ class TournamentRepository extends ServiceEntityRepository
         parent::__construct($registry, Tournament::class);
     }
 
-    //    /**
-    //     * @return Tournament[] Returns an array of Tournament objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('t')
-    //            ->andWhere('t.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('t.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Tournois en cours : start <= now <= end
+     */
+    public function findOngoing(): array
+    {
+        return $this->createQueryBuilder('t')
+            ->where('t.startDate <= :now')
+            ->andWhere('t.endDate >= :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('t.startDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?Tournament
-    //    {
-    //        return $this->createQueryBuilder('t')
-    //            ->andWhere('t.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * Tournois à venir : start > now
+     */
+    public function findUpcoming(): array
+    {
+        return $this->createQueryBuilder('t')
+            ->where('t.startDate > :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('t.startDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Tournois terminés : end < now
+     */
+    public function findFinished(): array
+    {
+        return $this->createQueryBuilder('t')
+            ->where('t.endDate < :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->orderBy('t.endDate', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

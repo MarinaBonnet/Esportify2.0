@@ -5,4 +5,10 @@
 {% block body %}
 <h1>Bienvenue {{ app.user.email }}</h1>
 <p>Ton compte est vérifié ✔</p>
+{% for message in app.flashes('success') %}
+<div class="flash-success">
+    {{ message }}
+</div>
+{% endfor %}
+
 {% endblock %}

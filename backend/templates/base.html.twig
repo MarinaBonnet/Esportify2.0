@@ -26,9 +26,27 @@
 
 <body>
     {% include 'partials/navbar.html.twig' %}
+    {% for message in app.flashes('success') %}
+    <div class="flash-success">
+        {{ message }}
+    </div>
+    {% endfor %}
     {% block body %}{% endblock %}
     {% include 'partials/footer.html.twig' %}
 
+    <div id="logout-modal" class="logout-modal" data-controller="popup-logout" data-popup-logout-target="modal">
+        <div class="logout-content">
+            <h2>Déconnexion</h2>
+            <p>Tu veux vraiment te déconnecter ?</p>
+
+            <div class="logout-buttons">
+                <button id="logout-cancel" data-popup-logout-target="cancel" data-action="popup-logout#close">
+                    Annuler
+                </button>
+                <a id="logout-confirm" href="{{ path('app_logout') }}">Oui, déconnecte-moi</a>
+            </div>
+        </div>
+    </div>
 
 </body>
 

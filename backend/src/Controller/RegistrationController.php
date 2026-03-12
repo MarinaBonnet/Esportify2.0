@@ -68,7 +68,7 @@ class RegistrationController extends AbstractController
 
             $this->addFlash('success', 'Inscription réussie ! Vérifie tes emails.');
 
-            return $this->redirectToRoute('app_login');
+            return $this->redirectToRoute('app_plateform');
         }
 
         return $this->render('registration/register.html.twig', [

@@ -17,24 +17,37 @@ class TeamFixture extends Fixture implements DependentFixtureInterface
     {
         $faker = FakerFactory::create('fr_FR');
 
+        // On récupère TOUS les joueurs une fois pour toutes
+        $allPlayers = [];
+        for ($i = 1; $i <= 9; $i++) {
+            $allPlayers[] = $this->getReference('player_' . $i, Player::class);
+        }
+
+        // On mélange pour éviter les doublons
+        shuffle($allPlayers);
+
+        // On découpe en groupes de 2 joueurs par équipe
+        $chunks = array_chunk($allPlayers, 2);
+
         for ($i = 1; $i <= 5; $i++) {
+
             $team = new Team();
             $team->setName($faker->company());
             $team->setDescription($faker->sentence());
             $team->setCreatedAt(new \DateTimeImmutable());
 
-            // On ajoute entre 3 et 5 joueurs dans l'équipe
-            $playerCount = rand(3, 5);
+            // On récupère un groupe de joueurs
+            $playersForTeam = $chunks[$i - 1] ?? [];
 
-            for ($j = 1; $j <= $playerCount; $j++) {
-                $randomUserIndex = rand(1, 9);
-                $player = $this->getReference('player_' . $randomUserIndex, Player::class);
+            foreach ($playersForTeam as $player) {
+                $player->setTeam($team);
                 $team->addPlayer($player);
             }
 
             // Ajouter le joueur organisateur dans une équipe aléatoire
             if ($i === rand(1, 5)) {
                 $playerOrganizer = $this->getReference('player_organizer_profile', Player::class);
+                $playerOrganizer->setTeam($team);
                 $team->addPlayer($playerOrganizer);
             }
 

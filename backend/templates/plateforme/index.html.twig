@@ -1,0 +1,173 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Plateforme - Esportify{% endblock %}
+
+{% block body %}
+
+<div class="plateforme">
+
+    <!-- 🟣 TOURNOIS -->
+    <section class="event-global-view">
+        <h2>Tournois</h2>
+        <p class="subtitle">Découvre les tournois en cours, à venir et terminés.</p>
+
+        <!-- 🔍 Barre de filtre -->
+        <div class="event-filter">
+            <label for="category">Catégorie :</label>
+            <input type="text" id="category" placeholder="Ex: Réflexion">
+
+            <label for="status">Statut :</label>
+            <select id="status">
+                <option value="">Tous</option>
+                <option value="En cours">En cours</option>
+                <option value="À venir">À venir</option>
+                <option value="Terminé">Terminé</option>
+            </select>
+
+            <button class="search-btn">
+                <i class="fa fa-search"></i>
+            </button>
+        </div>
+
+
+        <!-- 🟣 En cours -->
+        <div class="event-section">
+            <h3>En cours</h3>
+
+            {% for event in ongoing %}
+            {% include 'partials/_event_card.html.twig' with { event: event } %}
+            {% else %}
+            <p>Aucun tournoi en cours.</p>
+            {% endfor %}
+        </div>
+
+
+        <!-- 🟢 À venir -->
+        <div class="event-section">
+            <h3>À venir</h3>
+
+            {% for event in upcoming %}
+            {% include 'partials/_event_card.html.twig' with { event: event } %}
+            {% else %}
+            <p>Aucun tournoi à venir.</p>
+            {% endfor %}
+        </div>
+
+
+        <!-- 🔴 Terminés -->
+        <div class="event-section">
+            <h3>Tournois terminés</h3>
+
+            {% for event in finished %}
+            {% include 'partials/_event_card.html.twig' with { event: event } %}
+            {% else %}
+            <p>Aucun tournoi terminé.</p>
+            {% endfor %}
+        </div>
+
+    </section>
+
+
+    <!-- 🎮 JEUX D’ENTRAÎNEMENT -->
+    <section class="training-games">
+        <h2>Jeux d'entraînement</h2>
+        <p>Améliore tes réflexes et ta stratégie.</p>
+
+        <div class="game-grid">
+            <article class="game-card">
+                <img src="{{ asset('img/imagesJeux/imgJeuMarina.png') }}" alt="Aim Trainer" class="game-img">
+                <h3>Aim Trainer</h3>
+                <p>Mode : Solo / IA</p>
+
+                {% if app.user %}
+                <button class="btn-play">Jouer</button>
+                {% else %}
+                <a href="{{ path('app_register') }}" class="btn-play locked">🔒 Jouer</a>
+                {% endif %}
+            </article>
+
+            <article class="game-card">
+                <img src="{{ asset('img/imagesJeux/mario.jpg') }}" alt="Chess Reflex" class="game-img">
+                <h3>Chess Reflex</h3>
+                <p>Mode : Réflexion / IA</p>
+
+                {% if app.user %}
+                <button class="btn-play">Jouer</button>
+                {% else %}
+                <a href="{{ path('app_register') }}" class="btn-play locked">🔒 Jouer</a>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+
+    <!-- 🏆 RÉSULTATS DYNAMIQUE BDD -->
+    <section class="match-leaderboard">
+        <h2>Classement des derniers matchs</h2>
+
+        <div class="leaderboard-list">
+
+            {% for score in scores %}
+            <article class="leaderboard-card 
+            {% if loop.index == 1 %}first{% endif %}
+            {% if loop.index == 2 %}second{% endif %}
+            {% if loop.index == 3 %}third{% endif %}
+        ">
+                <div class="rank">#{{ loop.index }}</div>
+
+                <div class="player-info">
+
+                    {# ⭐ PSEUDO DU JOUEUR #}
+                    <h3>{{ score.player.pseudo }}</h3>
+
+                    {# ⭐ POINTS #}
+                    <p class="score">{{ score.value }} pts</p>
+
+                    {# ⭐ K/D CALCULÉ #}
+                    <p class="stats">
+                        K/D :
+                        {% if score.deaths is not null and score.deaths > 0 %}
+                        {{ (score.kills / score.deaths)|number_format(2) }}
+                        {% elseif score.kills is not null %}
+                        {{ score.kills }}
+                        {% else %}
+                        0
+                        {% endif %}
+
+                        • Winrate : N/A
+                    </p>
+                </div>
+            </article>
+            {% else %}
+            <p>Aucun score pour le moment.</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</div>
+
+
+{# 🟣 MODALE UNIQUEMENT SI NON CONNECTÉ #}
+{% if not app.user %}
+<div data-controller="event-modal">
+    <div data-event-modal-target="modal" class="event-modal hidden">
+        <div class="event-modal-content">
+
+            <button class="modal-close" data-action="event-modal#close">&times;</button>
+
+            <h2 data-event-modal-target="title"><span class="sr-only">Titre du tournoi</span></h2>
+            <p data-event-modal-target="description"></p>
+
+            <p><strong>Début :</strong> <span data-event-modal-target="date"></span></p>
+            <p><strong>Fin :</strong> <span data-event-modal-target="end"></span></p>
+
+            <p><strong>Organisateur :</strong> <span data-event-modal-target="organizer"></span></p>
+            <p><strong>Joueurs :</strong> <span data-event-modal-target="players"></span></p>
+            <p><strong>Statut :</strong> <span data-event-modal-target="status"></span></p>
+
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

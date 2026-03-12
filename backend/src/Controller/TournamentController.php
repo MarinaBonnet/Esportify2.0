@@ -55,4 +55,24 @@ final class TournamentController extends AbstractController
         ]);
     }
 
+    #[Route('/tournament/{id}/json', name: 'tournament_json')]
+    public function tournamentJson(Tournament $tournament): JsonResponse
+    {
+        //Tableau pour stocker les pseudos
+        $playerList = [];
+
+        foreach ($tournament->getRegistrations() as $registrations){
+            $playerList[] = $registrations->getUser()->getPseudo();
+        }
+        return new JsonResponse([
+            'name' => $tournament->getName(),
+            'description' => $tournament->getDescription(),
+            'start' => $tournament->getStartDate()->format('d-m-Y H:i'),
+            'end' => $tournament->getEndDate()->format('d-m-Y H:i'),
+            'organizer' => $tournament->getOrganizer()->getPseudo(),
+            'players' => $tournament->getPlayers()->count(),
+            'status' => $tournament->getStatus(),
+        ]);
+    }
+
 }

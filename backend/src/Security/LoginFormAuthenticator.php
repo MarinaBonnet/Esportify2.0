@@ -65,6 +65,9 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
                 'ip' => $request->getClientIp()
             ]
         );
+         // 🌟 Message de bienvenue
+        $request->getSession()->getFlashBag()->add('success', 'Bienvenue sur Esportify !');
+
         return new RedirectResponse($this->urlGenerator->generate('app_dashboard'));
     }
 

@@ -10,6 +10,9 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotCompromisedPassword;
 
 class RegistrationFormType extends AbstractType
 {
@@ -36,15 +39,14 @@ class RegistrationFormType extends AbstractType
                         'min' => 8,
                         'minMessage' => 'Le mot de passe doit contenir au moins 8 caractères.',
                         'max' => 4096,
-                ]),
-                    new \Symfony\Component\Validator\Constraints\Regex([
+                    ]),
+                    new Assert\Regex([
                         'pattern' => '/[!@#$%^&*(),.?":{}|<>]/',
                         'message' => 'Le mot de passe doit contenir au moins un symbole.',
-                ]),
-                new NotCompromisedPassword(),
-            ],
-        ]);
-
+                    ]),
+                    new NotCompromisedPassword(),
+                ],
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

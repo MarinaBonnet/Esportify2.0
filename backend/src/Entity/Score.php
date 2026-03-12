@@ -18,8 +18,13 @@ class Score
     private ?GameMatch $gameMatch = null;
 
     #[ORM\ManyToOne(inversedBy: 'scores')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?Team $team = null;
+
+    // ⭐ Le joueur lié au score
+    #[ORM\ManyToOne(inversedBy: 'scores')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Player $player = null;
 
     #[ORM\Column]
     private ?int $value = null;
@@ -39,6 +44,8 @@ class Score
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    // ⭐ GETTERS / SETTERS
+
     public function getId(): ?int
     {
         return $this->id;
@@ -52,7 +59,6 @@ class Score
     public function setGameMatch(?GameMatch $gameMatch): static
     {
         $this->gameMatch = $gameMatch;
-
         return $this;
     }
 
@@ -64,7 +70,17 @@ class Score
     public function setTeam(?Team $team): static
     {
         $this->team = $team;
+        return $this;
+    }
 
+    public function getPlayer(): ?Player
+    {
+        return $this->player;
+    }
+
+    public function setPlayer(?Player $player): static
+    {
+        $this->player = $player;
         return $this;
     }
 
@@ -76,7 +92,6 @@ class Score
     public function setValue(int $value): static
     {
         $this->value = $value;
-
         return $this;
     }
 
@@ -88,7 +103,6 @@ class Score
     public function setMapName(?string $mapName): static
     {
         $this->mapName = $mapName;
-
         return $this;
     }
 
@@ -100,7 +114,6 @@ class Score
     public function setKills(?int $kills): static
     {
         $this->kills = $kills;
-
         return $this;
     }
 
@@ -112,7 +125,6 @@ class Score
     public function setDeaths(?int $deaths): static
     {
         $this->deaths = $deaths;
-
         return $this;
     }
 
@@ -124,7 +136,6 @@ class Score
     public function setAssists(?int $assists): static
     {
         $this->assists = $assists;
-
         return $this;
     }
 
@@ -136,7 +147,6 @@ class Score
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
-
         return $this;
     }
 }

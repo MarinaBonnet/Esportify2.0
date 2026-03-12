@@ -20,10 +20,15 @@ class ScoreFixture extends Fixture implements DependentFixtureInterface
 
             $match = $this->getReference('match_' . $i, GameMatch::class);
 
+            // On récupère les joueurs des équipes
+            $playersTeamA = $match->getTeamA()->getPlayers();
+            $playersTeamB = $match->getTeamB()->getPlayers();
+
             // Score équipe A
             $scoreA = new Score();
             $scoreA->setGameMatch($match);
             $scoreA->setTeam($match->getTeamA());
+            $scoreA->setPlayer($playersTeamA[0]); // un joueur de l’équipe A
             $scoreA->setValue(rand(0, 16));
             $scoreA->setMapName($faker->randomElement(['Dust2', 'Inferno', 'Mirage', 'Ascent', 'Bind']));
             $scoreA->setKills(rand(5, 30));
@@ -36,6 +41,7 @@ class ScoreFixture extends Fixture implements DependentFixtureInterface
             $scoreB = new Score();
             $scoreB->setGameMatch($match);
             $scoreB->setTeam($match->getTeamB());
+            $scoreB->setPlayer($playersTeamB[0]); // un joueur de l’équipe B
             $scoreB->setValue(rand(0, 16));
             $scoreB->setMapName($faker->randomElement(['Dust2', 'Inferno', 'Mirage', 'Ascent', 'Bind']));
             $scoreB->setKills(rand(5, 30));

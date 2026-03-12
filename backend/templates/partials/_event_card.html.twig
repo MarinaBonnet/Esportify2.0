@@ -1,0 +1,55 @@
+<div class="event-details">
+    <h4>{{ event.name }}</h4>
+
+    {# ⭐ Infos supplémentaires UNIQUEMENT si connecté #}
+    {% if app.user %}
+    {% if event.description %}
+    <p class="event-desc">{{ event.description|slice(0, 80) ~ '...' }}</p>
+    {% endif %}
+
+    <p><strong>Catégorie :</strong> {{ event.category.name ?? 'N/A' }}</p>
+    <p><strong>Statut :</strong> {{ event.status }}</p>
+    <p><strong>Organisateur :</strong> {{ event.organizer.pseudo ?? 'N/A' }}</p>
+    {% endif %}
+
+    {# ⭐ Infos visibles pour TOUT LE MONDE #}
+    <p><strong>Joueurs :</strong> {{ event.registrations|length }}</p>
+    <p><strong>Début :</strong> {{ event.startDate|date('d-m-Y H:i') }}</p>
+    <p><strong>Fin :</strong> {{ event.endDate|date('d-m-Y H:i') }}</p>
+
+    <div class="event-actions">
+
+        {# ⭐ NON CONNECTÉ → bouton Voir + modale #}
+        {% if not app.user %}
+        <button class="btn-view" data-id="{{ event.id }}" data-action="event-modal#open">
+            Voir
+        </button>
+
+        {% else %}
+        {# ⭐ CONNECTÉ → actions selon le statut #}
+
+        {% if event.status == 'En cours' %}
+        <a href="{{ path('tournament_join', {id: event.id}) }}" class="btn-play">
+            Rejoindre
+        </a>
+
+        {% elseif event.status == 'À venir' %}
+        {% if event.isUserRegistered(app.user) %}
+        <a href="{{ path('tournament_unregister', {id: event.id}) }}" class="btn-cancel">
+            Se désinscrire
+        </a>
+        {% else %}
+        <a href="{{ path('tournament_register', {id: event.id}) }}" class="btn-play">
+            S’inscrire
+        </a>
+        {% endif %}
+
+        {% elseif event.status == 'Terminé' %}
+        <a href="{{ path('tournament_results', {id: event.id}) }}" class="btn-secondary">
+            Voir les résultats
+        </a>
+        {% endif %}
+        {% endif %}
+
+    </div>
+</div>

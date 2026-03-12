@@ -1,23 +1,34 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}Inscription{% endblock %}
 
 {% block body %}
+
+{# Messages d’erreur email non vérifié #}
 {% for flash_error in app.flashes('verify_email_error') %}
-<div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+<div class="alert alert-danger">{{ flash_error }}</div>
 {% endfor %}
 
-<h1>Register</h1>
-
-{{ form_errors(registrationForm) }}
+<h1 class="register-title">Créer un compte</h1>
 
 {{ form_start(registrationForm) }}
-{{ form_row(registrationForm.email) }}
-{{ form_row(registrationForm.plainPassword, {
-label: 'Password'
+
+{{ form_row(registrationForm.email, {
+label: 'Adresse email'
 }) }}
 
+{{ form_row(registrationForm.username, {
+label: 'Nom d’utilisateur'
+}) }}
 
-<button type="submit" class="btn">Register</button>
+{{ form_row(registrationForm.plainPassword, {
+label: 'Mot de passe'
+}) }}
+
+<button type="submit" class="btn register-btn">
+    S’inscrire
+</button>
+
 {{ form_end(registrationForm) }}
+
 {% endblock %}
